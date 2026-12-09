@@ -4,13 +4,28 @@
     <meta charset="utf-8" />
     <title>Paul Kim — XR</title>
     <script type="text/javascript">
+      // SkiWatch moved to powder-nomad (repo transferred). Pages doesn't
+      // redirect a transferred project site, so /SkiWatch, /SkiWatch/... and
+      // any query or hash are sent on to the same path there. Runs before the
+      // SPA redirect below, which handles every other unknown path.
+      var skiwatch = /^\/skiwatch(\/.*)?$/i.exec(window.location.pathname)
+      if (skiwatch) {
+        window.location.replace(
+          'https://powder-nomad.github.io/SkiWatch' +
+            (skiwatch[1] || '/') +
+            window.location.search +
+            window.location.hash,
+        )
+      }
+    </script>
+    <script type="text/javascript">
       // Single Page Apps for GitHub Pages — https://github.com/rafgraph/spa-github-pages
       // 0 because this is a user-scoped site serving at the domain root. A
       // project-page repo would need 1.
       var pathSegmentsToKeep = 0
 
       var l = window.location
-      l.replace(
+      if (!/^\/skiwatch(\/|$)/i.test(l.pathname)) l.replace(
         l.protocol +
           '//' +
           l.hostname +
